@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 import Welcome from "../components/Welcome.astro";
 import Project from "../components/Project.astro";
 import projects from "../data/projects.json";
@@ -18,9 +18,9 @@ import projects from "../data/projects.json";
 		<nav class="jump-nav">
 			<ul>
 				{
-					projects.map((p) => (
+					projects.map((p, i) => (
 						<li>
-							<a href={`#${p.slug}`} data-section={p.slug}>
+							<a href={`#${p.slug}`} data-section={p.slug} data-index={i + 1}>
 								{p.name}
 							</a>
 						</li>
@@ -28,7 +28,7 @@ import projects from "../data/projects.json";
 				}
 			</ul>
 		</nav>
-		
+
 		<main>
 			<Welcome />
 			<div class="section-projects">
@@ -42,7 +42,69 @@ import projects from "../data/projects.json";
 		</main>
 
 		<script>
-			const links = document.querySelectorAll(".jump-nav a") as NodeListOf<HTMLAnchorElement>;
+			// @ts-nocheck
+			import { gsap } from "gsap";
+			import { ScrollTrigger } from "gsap/ScrollTrigger";
+			import { ScrollToPlugin } from "gsap/ScrollToPlugin";
+
+			gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+
+			const sections = gsap.utils.toArray(".panel");
+			let currentIndex = 0;
+			let isAnimating = false;
+
+			function goToSection(index: number) {
+				if (isAnimating) return;
+				if (index < 0 || index >= sections.length) return;
+
+				isAnimating = true;
+				currentIndex = index;
+
+				gsap.to(window, {
+					scrollTo: {
+						y: sections[index],
+						autoKill: false,
+					},
+					duration: 0.2,
+					ease: "power2.inOut",
+					onComplete: () => {
+						isAnimating = false;
+					},
+				});
+			}
+
+			function next() {
+				goToSection(currentIndex + 1);
+			}
+
+			function previous() {
+				goToSection(currentIndex - 1);
+			}
+
+			ScrollTrigger.observe({
+				target: window,
+				type: "wheel,touch",
+				onDown: () => next(),
+				onUp: () => previous(),
+				tolerance: 10,
+				preventDefault: true
+			});
+
+			document.querySelectorAll(".jump-nav a[data-index]").forEach((a) => {
+				a.addEventListener("click", (e) => {
+					e.preventDefault();
+					goToSection(Number(a.dataset.index));
+					history.replaceState(null, "", a.getAttribute("href"));
+				});
+			});
+
+			console.log("GSAP and ScrollTrigger loaded", gsap, ScrollTrigger);
+		</script>
+
+		<script>
+			const links = document.querySelectorAll(
+				".jump-nav a",
+			) as NodeListOf<HTMLAnchorElement>;
 			const sections = document.querySelectorAll(".project-section");
 			const figure = document.querySelector(".figure") as HTMLDivElement;
 
