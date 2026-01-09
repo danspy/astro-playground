@@ -1,0 +1,76 @@
+---
+type LinkItem = { label: string; url: string };
+
+export type ProjectData = {
+    slug: string;
+    name: string;
+    description: string;
+    images?: string[];
+    video?: string | null;
+    links?: LinkItem[];
+};
+
+const {
+    slug,
+    name,
+    description,
+    images = [],
+    video = null,
+    links = [],
+} = Astro.props as ProjectData;
+---
+
+<section id={slug} class="project-section">
+    <header>
+        <h2>{name}</h2>
+        <p>{description}</p>
+    </header>
+
+    {
+        images.length > 0 && (
+            <div class="gallery">
+                {images.map((src) => (
+                    <img src={src} alt={name} loading="lazy" />
+                ))}
+            </div>
+        )
+    }
+
+    {
+        video && (
+            <div class="video">
+                <iframe
+                    src={video}
+                    title={`${name} video`}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                />
+            </div>
+        )
+    }
+
+    {
+        links.length > 0 && (
+            <nav class="links" aria-label={`${name} links`}>
+                {links.map((l) => (
+                    <a href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                    </a>
+                ))}
+            </nav>
+        )
+    }
+</section>
+
+<style>
+    .project-section {
+        height: 100vh;
+        width: 40vw;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

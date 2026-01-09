@@ -1,0 +1,37 @@
+[
+    {
+        "slug": "arandor-compendium",
+        "name": "Arandor Compendium",
+        "description": "A D&D companion PWA for our campaign.",
+        "images": [
+            "1.jpg",
+            "2.jpg"
+        ],
+        "video": "https://www.youtube.com/embed/xxxxx",
+        "links": [
+            {
+                "label": "Live",
+                "url": "https://example.com"
+            },
+            {
+                "label": "GitHub",
+                "url": "https://github.com/example"
+            }
+        ]
+    },
+    {
+        "slug": "kirby-headless",
+        "name": "Kirby Headless",
+        "description": "Kirby CMS JSON API + Astro frontend.",
+        "images": [
+            "1.jpg"
+        ],
+        "video": null,
+        "links": [
+            {
+                "label": "GitHub",
+                "url": "https://github.com/example"
+            }
+        ]
+    }
+]
